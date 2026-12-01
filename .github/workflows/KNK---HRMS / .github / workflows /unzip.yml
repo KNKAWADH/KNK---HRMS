@@ -1,0 +1,21 @@
+name: Unzip app
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip knk-hrms-app.zip
+        run: |
+          if [ -f knk-hrms-app.zip ]; then
+            unzip -o knk-hrms-app.zip
+            cp -r knk-hrms/. .
+            rm -rf knk-hrms knk-hrms-app.zip KNK---HRMS .github/workflows/.github
+            git config user.name "github-actions"
+            git config user.email "actions@github.com"
+            git add -A
+            git commit -m "Unzip app files"
+            git push
+          fi
