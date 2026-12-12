@@ -19,12 +19,12 @@ export default function Login() {
   return (
     <div className="login">
       <form className="card" onSubmit={submit}>
-        <div className="brand"><b>KNK AWADH</b><div>SALON & ACADEMY · HRMS</div></div>
+        <div className="brandc"><b>KNK AWADH</b><div>SALON & ACADEMY · HRMS</div></div>
         {err && <div className="msg err">{err}</div>}
         <label>Email</label>
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" />
+        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" style={{ marginBottom: 12 }} />
         <label>Password</label>
-        <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" />
+        <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" style={{ marginBottom: 16 }} />
         <button className="btn big" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
       </form>
     </div>
