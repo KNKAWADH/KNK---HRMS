@@ -20,7 +20,7 @@ export default function Attendance({ me }) {
 function useEmployees() {
   const [emps, setEmps] = useState([]);
   useEffect(() => {
-    supabase.from("employees").select("id, emp_code, full_name, branch_id, designations(name), shifts(name)").neq("status", "exited").order("full_name")
+    supabase.from("employees").select("id, emp_code, full_name, branch_id, designations(name), shifts(name)").not("status", "in", "(exited,inactive)").eq("archived", false).order("full_name")
       .then(({ data }) => setEmps(data || []));
   }, []);
   return emps;

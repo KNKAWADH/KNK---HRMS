@@ -20,7 +20,7 @@ export default function EmployeeForm({ emp, onClose, onSaved }) {
 
   useEffect(() => {
     getLookups().then(setLk);
-    supabase.from("employees").select("id, full_name, emp_code").neq("status", "exited").order("full_name").then(({ data }) => setPeople(data || []));
+    supabase.from("employees").select("id, full_name, emp_code").not("status", "in", "(exited,inactive)").eq("archived", false).order("full_name").then(({ data }) => setPeople(data || []));
   }, []);
 
   const set = (k) => (e) => setF((p) => ({ ...p, [k]: e.target.value }));
@@ -76,7 +76,7 @@ export default function EmployeeForm({ emp, onClose, onSaved }) {
           <Field label="Date of joining *"><input type="date" required value={f.date_of_joining} onChange={onJoin} /></Field>
           <Field label="Probation ends"><input type="date" value={f.probation_end} onChange={set("probation_end")} /></Field>
           <Field label="Confirmation date"><input type="date" value={f.confirmation_date} onChange={set("confirmation_date")} /></Field>
-          <Field label="Status"><select value={f.status} onChange={set("status")}><option value="onboarding">Onboarding</option><option value="probation">Probation</option><option value="confirmed">Confirmed</option><option value="notice">Notice</option><option value="exited">Exited</option></select></Field>
+          <Field label="Status"><select value={f.status} onChange={set("status")}><option value="onboarding">Onboarding</option><option value="probation">Probation</option><option value="confirmed">Confirmed</option><option value="notice">Notice</option><option value="inactive">Inactive</option><option value="exited">Exited</option></select></Field>
           <Field label="App access"><select value={f.app_role} onChange={set("app_role")}><option value="employee">Staff</option><option value="supervisor">Supervisor</option><option value="branch_manager">Branch manager</option><option value="hr_admin">HR admin</option><option value="founder">Founder</option></select></Field>
           <Field label="Notice period (days)"><input type="number" value={f.notice_period_days} onChange={set("notice_period_days")} /></Field>
 

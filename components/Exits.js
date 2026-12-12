@@ -87,7 +87,7 @@ export default function Exits() {
   async function load() {
     const [x, e] = await Promise.all([
       supabase.from("exits").select("*, employees(id, full_name, emp_code, notice_period_days, salary_hold_amount, designations(name))").order("resignation_date", { ascending: false }),
-      supabase.from("employees").select("id, full_name, emp_code, notice_period_days, salary_hold_amount").neq("status", "exited").order("full_name"),
+      supabase.from("employees").select("id, full_name, emp_code, notice_period_days, salary_hold_amount").not("status", "in", "(exited,inactive)").eq("archived", false).order("full_name"),
     ]);
     setRows(x.data || []); setEmps(e.data || []);
   }

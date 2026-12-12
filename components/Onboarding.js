@@ -52,7 +52,7 @@ export default function Onboarding({ me }) {
   async function load() {
     const [t, e] = await Promise.all([
       supabase.from("onboarding_tasks").select("employee_id, done"),
-      supabase.from("employees").select("id, full_name, emp_code, status, date_of_joining, designations(name), branches(name)").neq("status", "exited").order("date_of_joining", { ascending: false }),
+      supabase.from("employees").select("id, full_name, emp_code, status, date_of_joining, designations(name), branches(name)").not("status", "in", "(exited,inactive)").eq("archived", false).order("date_of_joining", { ascending: false }),
     ]);
     const prog = {};
     (t.data || []).forEach((x) => { const p = (prog[x.employee_id] ||= { n: 0, d: 0 }); p.n++; if (x.done) p.d++; });

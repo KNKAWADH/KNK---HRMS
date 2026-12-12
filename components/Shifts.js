@@ -17,7 +17,7 @@ export default function Shifts() {
   async function load() {
     const [s, e] = await Promise.all([
       supabase.from("shifts").select("*").order("start_time"),
-      supabase.from("employees").select("id, full_name, emp_code, shift_id, branch_id, designations(name)").neq("status", "exited").order("full_name"),
+      supabase.from("employees").select("id, full_name, emp_code, shift_id, branch_id, designations(name)").not("status", "in", "(exited,inactive)").eq("archived", false).order("full_name"),
     ]);
     setShifts(s.data || []); setEmps(e.data || []);
     getLookups(true).then(setLk);

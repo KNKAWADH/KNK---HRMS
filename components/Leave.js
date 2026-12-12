@@ -57,7 +57,7 @@ function Apply({ me }) {
   const admin = isAdmin(me);
   useEffect(() => {
     getLookups().then(setLk);
-    if (admin) supabase.from("employees").select("id, full_name, emp_code").neq("status", "exited").order("full_name").then(({ data }) => setEmps(data || []));
+    if (admin) supabase.from("employees").select("id, full_name, emp_code").not("status", "in", "(exited,inactive)").eq("archived", false).order("full_name").then(({ data }) => setEmps(data || []));
   }, []);
   const days = countDays(f.from_date, f.to_date);
   async function submit(e) {

@@ -17,7 +17,7 @@ export default function Dashboard({ me, go }) {
   useEffect(() => {
     const t = todayIST();
     Promise.all([
-      supabase.from("employees").select("id, full_name, emp_code, status, dob, date_of_joining, probation_end, branches(name), designations(name)").neq("status", "exited"),
+      supabase.from("employees").select("id, full_name, emp_code, status, dob, date_of_joining, probation_end, branches(name), designations(name)").not("status", "in", "(exited,inactive)").eq("archived", false),
       supabase.from("attendance_days").select("employee_id, status, late_minutes").eq("work_date", t),
       supabase.from("leave_requests").select("id", { count: "exact", head: true }).eq("status", "pending"),
       supabase.from("onboarding_tasks").select("employee_id, done"),
