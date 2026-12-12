@@ -2,10 +2,12 @@ import "./globals.css";
 
 export const metadata = {
   title: "KNK Awadh HRMS",
-  description: "Staff attendance, leave and HR for KNK Awadh Salon & Academy",
+  description: "Attendance, leave and HR for KNK Awadh Salon & Academy",
   manifest: "/manifest.json",
+  appleWebApp: { capable: true, title: "KNK HRMS", statusBarStyle: "black-translucent" },
+  icons: { icon: "/icon-192.png", apple: "/apple-touch-icon.png" },
 };
-export const viewport = { width: "device-width", initialScale: 1, themeColor: "#4A1D4F" };
+export const viewport = { width: "device-width", initialScale: 1, maximumScale: 1, themeColor: "#4A1D4F" };
 
 export default function RootLayout({ children }) {
   return (

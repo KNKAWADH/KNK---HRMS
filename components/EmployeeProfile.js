@@ -5,6 +5,7 @@ import { Modal, Pill, Tabs, initials } from "@/components/ui";
 import EmployeeForm from "@/components/EmployeeForm";
 import { OnboardingChecklist } from "@/components/Onboarding";
 import { ExitPanel } from "@/components/Exits";
+import LoginAccess from "@/components/LoginAccess";
 
 const money = (v) => (v || v === 0) && v !== "" ? `₹${Number(v).toLocaleString("en-IN")}` : "—";
 
@@ -32,7 +33,7 @@ export default function EmployeeProfile({ me, empId, modal, onClose }) {
 
   if (!e) { const c = <div className="card">Loading…</div>; return modal ? <Modal title="Employee" onClose={onClose}>{c}</Modal> : c; }
   const admin = isAdmin(me);
-  const tabs = [["overview", "Overview"], ["personal", "Personal"], admin || e.id === me.id ? ["bank", "Salary & bank"] : null, ["attendance", "Attendance"], ["leave", "Leave"], ["onboarding", "Onboarding"], admin ? ["exit", "Exit"] : null].filter(Boolean);
+  const tabs = [["overview", "Overview"], ["personal", "Personal"], admin || e.id === me.id ? ["bank", "Salary & bank"] : null, ["attendance", "Attendance"], ["leave", "Leave"], ["onboarding", "Onboarding"], admin ? ["login", "App login"] : null, admin ? ["exit", "Exit"] : null].filter(Boolean);
   const count = (s) => att.filter((a) => a.status === s).length;
 
   const body = (
@@ -116,6 +117,7 @@ export default function EmployeeProfile({ me, empId, modal, onClose }) {
         </>
       )}
       {tab === "onboarding" && <OnboardingChecklist empId={e.id} canEdit={canEditBranch(me)} />}
+      {tab === "login" && <LoginAccess emp={e} onChange={load} />}
       {tab === "exit" && <ExitPanel emp={e} onChange={load} />}
       {editing && <EmployeeForm emp={e} onClose={() => setEditing(false)} onSaved={() => { setEditing(false); load(); }} />}
     </>

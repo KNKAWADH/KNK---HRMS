@@ -1,2 +1,15 @@
-{ "name": "KNK Awadh HRMS", "short_name": "KNK HRMS", "start_url": "/", "display": "standalone",
-  "background_color": "#FBF7F0", "theme_color": "#4A1D4F", "icons": [] }
+{
+  "name": "KNK Awadh HRMS",
+  "short_name": "KNK HRMS",
+  "description": "Attendance, leave and HR for KNK Awadh Salon & Academy",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#4A1D4F",
+  "theme_color": "#4A1D4F",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
