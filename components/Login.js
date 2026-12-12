@@ -18,8 +18,9 @@ export default function Login() {
 
   return (
     <div className="login">
+      <img className="logo" src="/logo-gold.png" alt="KNK Awadh Salon & Academy" />
       <form className="card" onSubmit={submit}>
-        <div className="brandc"><b>KNK AWADH</b><div>SALON & ACADEMY · HRMS</div></div>
+        <div className="brandc"><b>Welcome</b><div>HRMS · STAFF LOGIN</div></div>
         {err && <div className="msg err">{err}</div>}
         <label>Email</label>
         <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" style={{ marginBottom: 12 }} />
@@ -27,6 +28,7 @@ export default function Login() {
         <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" style={{ marginBottom: 16 }} />
         <button className="btn big" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
       </form>
+      <div className="foot">GOMTI NAGAR · DALIBAGH · MAHANAGAR</div>
     </div>
   );
 }

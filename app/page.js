@@ -63,7 +63,7 @@ export default function Page() {
   return (
     <div className="shell">
       <aside className={`side ${open ? "open" : ""}`}>
-        <div className="brand"><b>KNK AWADH</b><small>HRMS</small></div>
+        <div className="brand"><img src="/logo-gold.png" alt="KNK Awadh Salon & Academy" /><small style={{ color: "#CDA46A", letterSpacing: 3, display: "block", marginTop: 8 }}>HRMS</small></div>
         <nav>
           {nav.map(([k, i, l]) => <button key={k} className={tab === k ? "on" : ""} onClick={() => go(k)}><span>{i}</span>{l}</button>)}
         </nav>
@@ -73,7 +73,7 @@ export default function Page() {
         </div>
       </aside>
       <div className="main">
-        <div className="topbar"><button onClick={() => setOpen(!open)}>☰</button><b>KNK AWADH HRMS</b></div>
+        <div className="topbar"><button onClick={() => setOpen(!open)}>☰</button><img src="/logo-mark.png" alt="KNK" /><span style={{ color: "#CDA46A", letterSpacing: 2, fontSize: 12 }}>HRMS</span></div>
         <div className="page" onClick={() => open && setOpen(false)}>
           {tab === "dashboard" && <Dashboard me={me} go={go} />}
           {tab === "punch" && <MyPunch me={me} />}
